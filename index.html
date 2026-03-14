@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Financial Literacy Presentation – Register</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #CFA933;
+    --teal: #3BA3BF;
+    --black: #0D0D0D;
+    --dark: #141414;
+    --card: #1a1a1a;
+  }
+
+  body {
+    background: var(--black);
+    font-family: 'Lato', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Background geometry */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    border: 1px solid rgba(207,169,51,0.08);
+    pointer-events: none;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    top: -60px; right: -60px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    border: 1px solid rgba(207,169,51,0.06);
+    pointer-events: none;
+  }
+
+  .geo-bl {
+    position: fixed;
+    bottom: 0; left: 0;
+    width: 200px; height: 200px;
+    opacity: 0.05;
+    pointer-events: none;
+  }
+
+  .wrapper {
+    width: 100%;
+    max-width: 520px;
+    animation: fadeUp 0.7s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Top label */
+  .top-label {
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 4px;
+    font-weight: 700;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  /* Card */
+  .card {
+    background: var(--card);
+    border: 1px solid rgba(207,169,51,0.25);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(207,169,51,0.05);
+  }
+
+  .card-header {
+    background: var(--gold);
+    padding: 22px 36px 18px;
+    text-align: center;
+  }
+
+  .card-header .event-label {
+    font-size: 9px;
+    letter-spacing: 4px;
+    font-weight: 700;
+    color: rgba(13,13,13,0.55);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .card-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--black);
+    line-height: 1.15;
+  }
+
+  .card-header h1 span {
+    font-weight: 400;
+  }
+
+  .card-body {
+    padding: 32px 36px 36px;
+  }
+
+  /* Event details strip */
+  .event-details {
+    display: flex;
+    gap: 0;
+    margin-bottom: 28px;
+    border: 1px solid rgba(207,169,51,0.18);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .event-detail {
+    flex: 1;
+    padding: 12px 14px;
+    text-align: center;
+    border-right: 1px solid rgba(207,169,51,0.18);
+  }
+
+  .event-detail:last-child { border-right: none; }
+
+  .event-detail .d-label {
+    font-size: 8px;
+    letter-spacing: 2.5px;
+    color: var(--teal);
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .event-detail .d-value {
+    font-size: 11px;
+    color: #fff;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  /* Form */
+  .form-group {
+    margin-bottom: 18px;
+  }
+
+  label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--teal);
+    margin-bottom: 7px;
+  }
+
+  input, select {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(207,169,51,0.2);
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 14px;
+    color: #fff;
+    font-family: 'Lato', sans-serif;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    -webkit-appearance: none;
+  }
+
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23CFA933' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+    cursor: pointer;
+  }
+
+  select option {
+    background: #1a1a1a;
+    color: #fff;
+  }
+
+  input::placeholder { color: rgba(255,255,255,0.25); }
+
+  input:focus, select:focus {
+    border-color: var(--gold);
+    background: rgba(207,169,51,0.04);
+  }
+
+  .name-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  /* Submit button */
+  .btn-submit {
+    width: 100%;
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    border-radius: 6px;
+    padding: 15px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    font-family: 'Lato', sans-serif;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: opacity 0.2s, transform 0.15s;
+  }
+
+  .btn-submit:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+  }
+
+  .btn-submit:active {
+    transform: translateY(0);
+  }
+
+  /* Footer note */
+  .footer-note {
+    text-align: center;
+    font-size: 11px;
+    color: rgba(255,255,255,0.25);
+    margin-top: 20px;
+    letter-spacing: 0.3px;
+  }
+
+  .footer-note strong {
+    color: var(--teal);
+    font-weight: 700;
+  }
+
+  .drawing-notice {
+    margin-top: 14px;
+    background: rgba(59,163,191,0.07);
+    border: 1px solid rgba(59,163,191,0.3);
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.6;
+    text-align: center;
+  }
+  .drawing-notice strong {
+    color: #fff;
+    font-weight: 700;
+  }
+
+  /* Success state */
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 48px 36px;
+  }
+
+  .success-msg .check {
+    width: 64px; height: 64px;
+    background: rgba(207,169,51,0.12);
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+  }
+
+  .success-msg .check svg {
+    width: 28px; height: 28px;
+    stroke: var(--gold);
+  }
+
+  .success-msg h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .success-msg p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.7;
+  }
+
+  @media (max-width: 480px) {
+    .card-body { padding: 24px 22px 28px; }
+    .card-header { padding: 18px 22px 14px; }
+    .name-row { grid-template-columns: 1fr; }
+    .event-details { flex-direction: column; }
+    .event-detail { border-right: none; border-bottom: 1px solid rgba(207,169,51,0.18); }
+    .event-detail:last-child { border-bottom: none; }
+  }
+</style>
+</head>
+<body>
+
+<svg class="geo-bl" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+  <line x1="0" y1="0" x2="140" y2="140" stroke="#3BA3BF" stroke-width="1"/>
+  <line x1="0" y1="35" x2="105" y2="140" stroke="#3BA3BF" stroke-width="1"/>
+  <line x1="0" y1="70" x2="70" y2="140" stroke="#3BA3BF" stroke-width="1"/>
+  <line x1="0" y1="105" x2="35" y2="140" stroke="#3BA3BF" stroke-width="1"/>
+</svg>
+
+<div class="wrapper">
+  <div class="top-label">Financial Pro 101 &nbsp;·&nbsp; Community Event</div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="event-label">You're invited — Reserve your seat</div>
+      <h1>Financial<br><span>Literacy</span><br>Presentation</h1>
+    </div>
+
+    <div class="card-body">
+      <div class="event-details">
+        <div class="event-detail">
+          <div class="d-label">Date</div>
+          <div class="d-value">Friday<br>March 20, 2026</div>
+        </div>
+        <div class="event-detail">
+          <div class="d-label">Time</div>
+          <div class="d-value">6:00 PM</div>
+        </div>
+        <div class="event-detail">
+          <div class="d-label">Location</div>
+          <div class="d-value">Luby's<br>Baytown, TX</div>
+        </div>
+      </div>
+
+      <!-- REPLACE YOUR_FORM_ID below with your actual Formspree form ID -->
+      <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" id="signup-form">
+
+        <div class="name-row">
+          <div class="form-group">
+            <label for="first-name">First Name</label>
+            <input type="text" id="first-name" name="first_name" placeholder="John" required>
+          </div>
+          <div class="form-group">
+            <label for="last-name">Last Name</label>
+            <input type="text" id="last-name" name="last_name" placeholder="Smith" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" placeholder="(555) 000-0000" required>
+        </div>
+
+        <div class="form-group">
+          <label for="heard">How did you hear about us?</label>
+          <select id="heard" name="heard_about">
+            <option value="" disabled selected>Select an option</option>
+            <option value="flyer">Flyer</option>
+            <option value="friend">Friend or Family</option>
+            <option value="social_media">Social Media</option>
+            <option value="church">Church</option>
+            <option value="text">Text Message</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-submit">Reserve My Seat — It's Free</button>
+
+        <div class="drawing-notice">
+          🎁 By registering, you're automatically entered into our drawing for a <strong>"From Debt to Freedom"</strong> book &amp; a free meal at Luby's. <strong>Must be present to win!</strong>
+        </div>
+      </form>
+
+      <div class="success-msg" id="success-msg">
+        <div class="check">
+          <svg fill="none" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h2>You're Registered!</h2>
+        <p>We'll see you Friday, March 20th at 6:00 PM.<br>Luby's Restaurant, Baytown, TX.<br><br>Come hungry. Leave empowered.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    Admission is free &nbsp;·&nbsp; <strong>Financial Pro 101</strong> &nbsp;·&nbsp; Baytown, TX
+  </div>
+</div>
+
+<script>
+  const form = document.getElementById('signup-form');
+  const successMsg = document.getElementById('success-msg');
+
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = form.querySelector('.btn-submit');
+    btn.textContent = 'Submitting...';
+    btn.disabled = true;
+
+    const data = new FormData(form);
+    const response = await fetch(form.action, {
+      method: 'POST',
+      body: data,
+      headers: { 'Accept': 'application/json' }
+    });
+
+    if (response.ok) {
+      form.style.display = 'none';
+      successMsg.style.display = 'block';
+    } else {
+      btn.textContent = 'Something went wrong — try again';
+      btn.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
